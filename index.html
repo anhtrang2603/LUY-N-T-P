@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập: Tôi muốn là tôi được toàn vẹn</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #d35400;
+            --bg: #ecf0f1;
+            --white: #ffffff;
+        }
+
+        body { font-family: 'Arial', sans-serif; background: var(--bg); display: flex; justify-content: center; padding: 20px; }
+        .container { width: 100%; max-width: 800px; background: var(--white); padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: var(--primary); }
+        
+        .tabs { display: flex; border-bottom: 2px solid #ddd; margin-bottom: 20px; }
+        .tab-btn { padding: 10px 20px; border: none; background: none; cursor: pointer; font-weight: bold; color: #7f8c8d; }
+        .tab-btn.active { color: var(--accent); border-bottom: 3px solid var(--accent); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Thẻ 1: Tóm tắt */
+        .summary-box { border-left: 4px solid var(--accent); background: #fff5eb; padding: 15px; margin-bottom: 10px; }
+
+        /* Thẻ 2: Thẻ lật */
+        .flashcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .card { height: 120px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 8px; padding: 10px; text-align: center; font-weight: bold; }
+        .card-front { background: var(--primary); color: white; }
+        .card-back { background: var(--accent); color: white; transform: rotateY(180deg); font-size: 0.9em; font-weight: normal; }
+
+        /* Thẻ 3: Luyện tập */
+        .info-header { background: #f8f9fa; padding: 10px; border-radius: 5px; margin-bottom: 15px; border: 1px solid #ddd; }
+        .options-list { list-style: none; padding: 0; }
+        .options-list li { background: #f1f2f6; margin: 8px 0; padding: 12px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        .options-list li:hover { background: #dfe4ea; }
+        .options-list li.selected { background: #d1ccc0; border-left: 5px solid var(--primary); }
+        .nav-btns { display: flex; justify-content: space-between; margin-top: 20px; }
+        
+        #login-screen { text-align: center; padding: 40px 0; }
+        input { padding: 10px; margin: 5px; width: 250px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 25px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { opacity: 0.9; }
+        .correct { color: #27ae60; }
+        .wrong { color: #c0392b; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Hồn Trương Ba, Da Hàng Thịt</h1>
+    
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('tab1')">Tóm tắt kiến thức</button>
+        <button class="tab-btn" onclick="openTab('tab2')">Nhận diện thuật ngữ</button>
+        <button class="tab-btn" onclick="openTab('tab3')">Luyện tập</button>
+    </div>
+
+    <div id="tab1" class="tab-content active">
+        <div class="summary-box">
+            <strong>1. Tác giả:</strong> Lưu Quang Vũ (1948–1988), nhà soạn kịch tài năng nhất của văn học Việt Nam hiện đại.
+        </div>
+        <div class="summary-box">
+            <strong>2. Vấn đề trung tâm:</strong> Bi kịch của con người khi không được sống là chính mình; sự tha hóa khi linh hồn cao khiết phải trú ngụ trong thân xác thô phàm.
+        </div>
+        <div class="summary-box">
+            <strong>3. Ý nghĩa:</strong> Con người là một thể thống nhất giữa hồn và xác. Sống thực sự có ý nghĩa khi ta được sống toàn vẹn, hài hòa.
+        </div>
+    </div>
+
+    <div id="tab2" class="tab-content">
+        <div class="flashcard-grid">
+            <div class="card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner"><div class="card-front">Bi kịch</div><div class="card-back">Hình thức kịch phản ánh xung đột giữa khát vọng cao đẹp và thực tại nghiệt ngã.</div></div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner"><div class="card-front">Xung đột kịch</div><div class="card-back">Sự va chạm giữa các lực lượng đối lập (hồn - xác, cá nhân - xã hội).</div></div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner"><div class="card-front">Nhân vật bi kịch</div><div class="card-back">Nhân vật có bản chất tốt nhưng rơi vào hoàn cảnh bế tắc, không lối thoát.</div></div>
+            </div>
+            <div class="card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner"><div class="card-front">Chỉ dẫn sân khấu</div><div class="card-back">Ghi chú về hành động, bối cảnh để đạo diễn và diễn viên thực hiện.</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab3" class="tab-content">
+        <div id="login-screen">
+            <h3>Thông tin học sinh</h3>
+            <input type="text" id="nameInp" placeholder="Nhập họ và tên"><br>
+            <input type="text" id="classInp" placeholder="Nhập lớp"><br><br>
+            <button onclick="startQuiz()">Bắt đầu ôn tập</button>
+        </div>
+
+        <div id="quiz-screen" style="display:none;">
+            <div class="info-header" id="user-display"></div>
+            <div id="question-box"></div>
+            <div class="nav-btns">
+                <button id="prevBtn" onclick="move(-1)">Câu trước</button>
+                <button id="nextBtn" onclick="move(1)">Câu tiếp theo</button>
+                <button id="submitBtn" onclick="finishQuiz()" style="display:none; background: #27ae60;">Nộp bài tập</button>
+            </div>
+        </div>
+
+        <div id="result-screen" style="display:none; text-align: center;">
+            <h2>Kết quả của bạn</h2>
+            <div class="info-header" id="result-user-display"></div>
+            <h3 id="score-text"></h3>
+            <div id="feedback" style="text-align: left; margin: 20px 0;"></div>
+            <button onclick="logout()">Đăng xuất</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const data = [
+        { q: "Lưu Quang Vũ là nhà viết kịch tiêu biểu của giai đoạn nào?", a: ["Trước Cách mạng tháng Tám", "Giai đoạn 1930–1945", "Sau năm 1975", "Thời kì trung đại"], c: "Sau năm 1975" },
+        { q: "Vở kịch Hồn Trương Ba, da hàng thịt được sáng tác dựa trên:", a: ["Một truyện cổ tích dân gian", "Một truyền thuyết lịch sử", "Một câu chuyện nước ngoài", "Một sự kiện có thật"], c: "Một truyện cổ tích dân gian" },
+        { q: "Nội dung chính của đoạn trích 'Tôi muốn được là tôi toàn vẹn' là gì?", a: ["Cuộc tranh chấp tài sản", "Cuộc đối thoại nội tâm đầy mâu thuẫn của Trương Ba", "Miêu tả cuộc sống gia đình hạnh phúc", "Phê phán quan lại phong kiến"], c: "Cuộc đối thoại nội tâm đầy mâu thuẫn của Trương Ba" },
+        { q: "Xung đột kịch trong đoạn trích chủ yếu là:", a: ["Xung đột giữa các nhân vật phụ", "Xung đột giữa người sống và người chết", "Xung đột giữa hồn và xác trong cùng một con người", "Xung đột giữa thiện và ác bên ngoài xã hội"], c: "Xung đột giữa hồn và xác trong cùng một con người" },
+        { q: "Bi kịch của Trương Ba thể hiện rõ nhất ở điều gì?", a: ["Không có tiền bạc", "Bị mọi người xa lánh", "Không được sống đúng là mình, hồn – xác mâu thuẫn", "Không có gia đình"], c: "Không được sống đúng là mình, hồn – xác mâu thuẫn" },
+        { q: "Câu nói 'Tôi muốn được là tôi toàn vẹn' thể hiện khát vọng gì?", a: ["Khát vọng giàu sang", "Khát vọng quyền lực", "Khát vọng được sống đúng với bản chất của mình", "Khát vọng nổi tiếng"], c: "Khát vọng được sống đúng với bản chất của mình" },
+        { q: "Đặc trưng của bi kịch trong đoạn trích là:", a: ["Nhân vật luôn vui vẻ, hạnh phúc", "Nhân vật rơi vào mâu thuẫn không thể dung hòa", "Không có xung đột", "Kết thúc luôn có hậu"], c: "Nhân vật rơi vào mâu thuẫn không thể dung hòa" },
+        { q: "Chi tiết nào thể hiện rõ nhất sự tha hóa của Trương Ba khi sống trong xác hàng thịt?", a: ["Không thích đánh cờ", "Có những hành động thô lỗ, bị xác chi phối", "Bỏ nhà ra đi", "Không nói chuyện với ai"], c: "Có những hành động thô lỗ, bị xác chi phối" },
+        { q: "Ý nghĩa nhân văn sâu sắc của đoạn trích là gì?", a: ["Ca ngợi sự giàu có", "Phê phán chiến tranh", "Đề cao sự sống hài hòa giữa thể xác và tâm hồn", "Ca ngợi thiên nhiên"], c: "Đề cao sự sống hài hòa giữa thể xác và tâm hồn" },
+        { q: "Kết thúc của vở kịch thể hiện điều gì?", a: ["Trương Ba tiếp tục sống trong xác hàng thịt", "Trương Ba từ bỏ sự sống giả tạo để giữ nhân cách", "Trương Ba trở thành quan lớn", "Trương Ba rời khỏi gia đình mãi mãi"], c: "Trương Ba từ bỏ sự sống giả tạo để giữ nhân cách" }
+    ];
+
+    let currentQ = [];
+    let answers = {};
+    let index = 0;
+
+    function openTab(id) {
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    function shuffle(arr) { return arr.sort(() => Math.random() - 0.5); }
+
+    function startQuiz() {
+        const name = document.getElementById('nameInp').value;
+        const cls = document.getElementById('classInp').value;
+        if (!name || !cls) return alert("Vui lòng nhập đủ thông tin!");
+        
+        localStorage.setItem('uName', name);
+        localStorage.setItem('uClass', cls);
+
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'block';
+        document.getElementById('user-display').innerText = `Học sinh: ${name} | Lớp: ${cls}`;
+
+        // Đảo câu hỏi và đáp án
+        currentQ = data.map(item => {
+            let options = [...item.a];
+            shuffle(options);
+            return { q: item.q, a: options, c: item.c };
+        });
+        shuffle(currentQ);
+        
+        index = 0;
+        answers = {};
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const q = currentQ[index];
+        const box = document.getElementById('question-box');
+        box.innerHTML = `<h4>Câu ${index + 1}: ${q.q}</h4>
+            <ul class="options-list">
+                ${q.a.map(opt => `<li class="${answers[index] === opt ? 'selected' : ''}" onclick="pick('${opt}')">${opt}</li>`).join('')}
+            </ul>`;
+        
+        document.getElementById('prevBtn').style.visibility = index === 0 ? 'hidden' : 'visible';
+        document.getElementById('nextBtn').style.display = index === currentQ.length - 1 ? 'none' : 'block';
+        document.getElementById('submitBtn').style.display = index === currentQ.length - 1 ? 'block' : 'none';
+    }
+
+    function pick(val) { answers[index] = val; showQuestion(); }
+    function move(step) { index += step; showQuestion(); }
+
+    function finishQuiz() {
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'block';
+        document.getElementById('result-user-display').innerText = `Học sinh: ${localStorage.getItem('uName')} | Lớp: ${localStorage.getItem('uClass')}`;
+        
+        let score = 0;
+        let html = "";
+        currentQ.forEach((q, i) => {
+            const isCorrect = answers[i] === q.c;
+            if (isCorrect) score++;
+            html += `<p><strong>Câu ${i+1}:</strong> ${isCorrect ? '<span class="correct">Đúng</span>' : '<span class="wrong">Sai</span>'} <br> Đáp án đúng: ${q.c}</p>`;
+        });
+        document.getElementById('score-text').innerText = `Điểm của bạn: ${score}/10`;
+        document.getElementById('feedback').innerHTML = html;
+    }
+
+    function logout() {
+        document.getElementById('result-screen').style.display = 'none';
+        document.getElementById('login-screen').style.display = 'block';
+        document.getElementById('nameInp').value = localStorage.getItem('uName');
+        document.getElementById('classInp').value = localStorage.getItem('uClass');
+    }
+
+    window.onload = () => {
+        document.getElementById('nameInp').value = localStorage.getItem('uName') || "";
+        document.getElementById('classInp').value = localStorage.getItem('uClass') || "";
+    };
+</script>
+</body>
+</html>
